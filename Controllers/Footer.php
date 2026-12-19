@@ -9,15 +9,15 @@
                 </div>
                 <div class="text-center fw-semibold">
                     <div class="mb-2" style="font-size: 14px;">THÔNG BÁO</div>
-                    <div class="mb-2" style="font-size: 11px;">Chào mừng đến với máy chủ <strong>Nrohoiuc.com</strong> hãy truy cập box zalo để cập nhật thêm tin tức nhé
+                    <div class="mb-2" style="font-size: 11px;">Chào mừng đến với máy chủ <strong>nro2.online</strong> hãy truy cập box zalo để cập nhật thêm tin tức nhé
                     </div>
                     <div class="mt-3" style="font-size: 18px; font-weight: bold; color: red; animation: blink 1s infinite;">
                         <p>!!!!!</p>
                     </div>
                     <div class="mt-2">
-                        <a href="https://zalo.me/g/mageig282" id="serverTeamButton" target="_blank"
+                        <a href="<?= htmlspecialchars($_Zalo, ENT_QUOTES, 'UTF-8') ?>" id="serverTeamButton" target="_blank" rel="noopener noreferrer"
                             class="btn-rounded btn btn-primary btn-sm" style="padding: 10px;">Box Zalo</a>
-                        <a href= "<?= $_Fanpage ?>"  id="serverTeamButton"
+                        <a href="<?= htmlspecialchars($_Fanpage, ENT_QUOTES, 'UTF-8') ?>" id="serverTeamButton" target="_blank" rel="noopener noreferrer"
                             class="btn-rounded btn btn-primary btn-sm" style="margin-left: 20px; padding: 10px;">Fanpage
                             FB</a>
                     </div>

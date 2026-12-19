@@ -82,7 +82,7 @@ if (isset($_FixWeb) && $_FixWeb == 1) {
                         </div>
                         <div class="col">
                             <div class="px-2">
-                                <a class="btn btn-menu btn-danger w-100 fw-semibold false" href="https://zalo.me/g/mageig282">Nhóm
+                            <a class="btn btn-menu btn-danger w-100 fw-semibold false" href="<?= htmlspecialchars($_Zalo, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">Nhóm
                                     Zalo</a>
                             </div>
                         </div>

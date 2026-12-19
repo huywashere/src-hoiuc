@@ -20,8 +20,8 @@ $_FixWeb = '0'; // Bảo Trì = 1, Không Bảo Trì = 0
 $_AuthLog = '0'; // Bảo Trì = 1, Không Bảo Trì = 0
 
 #Hỗ Trợ
-$_Fanpage = 'Nhập link FB';
-$_Zalo = 'Nhập link zalo ';
+$_Fanpage = 'https://www.facebook.com/profile.php?id=61597093592021';
+$_Zalo = 'https://zalo.me/g/fcgovltyweapuwuh3h7m';
 $_ZaloX1 = 'Box 1';
 $_ZaloX2 = 'Box 2';
 $_ZaloX3 = 'Box 3';
