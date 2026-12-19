@@ -7,7 +7,61 @@ function apipayConfig(): array
         'secretKey' => getenv('APIPAY_SECRET_KEY') ?: '',
         'webhookSecret' => getenv('APIPAY_WEBHOOK_SECRET') ?: '',
         'bankPublicId' => 'cmx5odshf04hs01rxbi4qsxaz',
+        'telegramBotToken' => getenv('NRO_BANK_NOTI_BOT_TOKEN') ?: '',
+        'telegramChatId' => '5320315719',
     ];
+}
+
+function apipayNotifyTelegram(array $config, array $transaction): bool
+{
+    $token = $config['telegramBotToken'];
+    if ($token === '' || !preg_match('/^\d+:[A-Za-z0-9_-]+$/', $token)) {
+        return false;
+    }
+    $transactionId = (string)($transaction['transactionId'] ?? $transaction['publicId'] ?? '');
+    if ($transactionId === '' || strlen($transactionId) > 100) {
+        return false;
+    }
+    $stateFile = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'apipay-telegram-sent.log';
+    $handle = fopen($stateFile, 'c+');
+    if ($handle === false || !flock($handle, LOCK_EX)) {
+        if ($handle !== false) fclose($handle);
+        return false;
+    }
+    try {
+        rewind($handle);
+        while (($line = fgets($handle)) !== false) {
+            if (trim($line) === $transactionId) return true;
+        }
+        $amount = (int)$transaction['amount'];
+        $content = trim((string)($transaction['content'] ?? ''));
+        $message = "NRO 2 - tiền vào ngân hàng\n"
+            . 'Số tiền: ' . number_format($amount, 0, ',', '.') . " đ\n"
+            . 'Mã giao dịch: ' . $transactionId . "\n"
+            . 'Nội dung: ' . $content;
+        $request = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
+        curl_setopt_array($request, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => http_build_query([
+                'chat_id' => $config['telegramChatId'],
+                'text' => $message,
+            ]),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 8,
+        ]);
+        $response = curl_exec($request);
+        $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+        curl_close($request);
+        $result = $response === false ? null : json_decode($response, true);
+        if ($status !== 200 || !($result['ok'] ?? false)) return false;
+        fseek($handle, 0, SEEK_END);
+        fwrite($handle, $transactionId . PHP_EOL);
+        fflush($handle);
+        return true;
+    } finally {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    }
 }
 
 function apipaySignatureValid(string $body, string $signature, string $secret): bool

@@ -22,8 +22,29 @@ if (!is_array($payload)) {
     http_response_code(400);
     exit;
 }
-if (!empty($payload['sandbox']) || ($payload['event'] ?? '') !== 'payment_request.completed') {
+if (!empty($payload['sandbox'])) {
     http_response_code(200);
+    echo json_encode(['received' => true, 'credited' => false]);
+    exit;
+}
+if (($payload['event'] ?? '') === 'transaction.in') {
+    $transaction = $payload['data'] ?? [];
+    $amount = filter_var($transaction['amount'] ?? null, FILTER_VALIDATE_INT);
+    if (!is_array($transaction) || $amount === false || $amount <= 0
+        || ($transaction['type'] ?? '') !== 'IN'
+        || (string)($transaction['bankAccountPublicId'] ?? '') !== $config['bankPublicId']) {
+        http_response_code(422);
+        exit;
+    }
+    if (!apipayNotifyTelegram($config, $transaction)) {
+        http_response_code(503);
+        echo json_encode(['error' => 'Chưa gửi được thông báo Telegram.']);
+        exit;
+    }
+    echo json_encode(['received' => true, 'notified' => true]);
+    exit;
+}
+if (($payload['event'] ?? '') !== 'payment_request.completed') {
     echo json_encode(['received' => true, 'credited' => false]);
     exit;
 }
