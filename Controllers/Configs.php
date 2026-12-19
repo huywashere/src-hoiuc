@@ -31,7 +31,7 @@ $_ZaloX4 = 'Box 4';
 #---------------#
 #Downloads
 $_Android = 'Nhập link tải Android';
-$_Android2 = '/download/NRO.apk';
+$_Android2 = '/download/NRO2-test.apk';
 $_Iphone = 'Nhâp link tải iphone';
 $_Iphone2 = '/download/NRO.ipa';
 $_IphoneTF = 'Nhập link tải ';
