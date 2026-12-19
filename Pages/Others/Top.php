@@ -59,7 +59,9 @@ include '../../Controllers/Header.php';
                 // Lặp qua từng hàng kết quả
                 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                     // Kiểm tra xem trường name có giá trị không
-                    $character_name = !empty($row['character_name']) ? $row['character_name'] : 'Chưa tạo nhân vật';
+                    $character_name = !empty($row['character_name'])
+                        ? htmlspecialchars($row['character_name'], ENT_QUOTES, 'UTF-8')
+                        : 'Chưa tạo nhân vật';
                     // Format lại số tổng nạp với dấu phân cách hàng nghìn và ký hiệu đồng
                     $formatted_tongnap = number_format($row['tongnap'], 0, ',', '.') . 'đ';
                     // Lấy danh sách quà cho từng hạng

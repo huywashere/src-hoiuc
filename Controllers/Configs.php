@@ -36,7 +36,7 @@ $_Iphone = 'Nhâp link tải iphone';
 $_Iphone2 = '/download/NRO.ipa';
 $_IphoneTF = 'Nhập link tải ';
 $_Windows = 'Nhập link tải window';
-$_Windows2 = '/download/NRO.rar';
+$_Windows2 = '/download/NRO2-Windows.zip';
 #-----------------------------------------#
 $_Java = 'Nhập link tải jar';
 $_Java2 = '/download/Nro.jar';
