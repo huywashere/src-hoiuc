@@ -13,4 +13,4 @@ Luồng thanh toán dùng Payment Requests của ApiPay và webhook `payment_req
 3. Trong ApiPay, bật sự kiện `payment_request.completed` cho webhook `https://nro2.online/apipay-webhook.php`. Tài khoản ngân hàng đã chọn dùng public ID `cmx5odshf04hs01rxbi4qsxaz`.
 4. Kiểm tra bằng sandbox trước khi nhận tiền thật. Nếu database hoặc khóa chưa sẵn sàng, trang nạp tiền vẫn đóng và webhook trả lỗi thay vì xác nhận giả.
 
-Webhook `transaction.in` gửi thông báo tiền vào tới Telegram chat ID `5320315719` qua bot `@nro_bank_noti_bot`. Đặt token của bot trong biến môi trường `NRO_BANK_NOTI_BOT_TOKEN` trên máy chủ; token không được đưa vào Git. Người nhận cần mở chat với bot và bấm Start. Mã giao dịch đã gửi được lưu ngoài thư mục web để tránh thông báo trùng khi ApiPay thử lại.
+Webhook `transaction.in` gửi thông báo tiền vào tới hai Telegram chat ID `5320315719` và `6674275485` qua bot `@nro_bank_noti_bot`. Đặt token của bot trong biến môi trường `NRO_BANK_NOTI_BOT_TOKEN` trên máy chủ; token không được đưa vào Git. Người nhận cần mở chat với bot và bấm Start. Mã giao dịch đã gửi được lưu theo từng chat ngoài thư mục web để tránh thông báo trùng khi ApiPay thử lại.

@@ -8,7 +8,7 @@ function apipayConfig(): array
         'webhookSecret' => getenv('APIPAY_WEBHOOK_SECRET') ?: '',
         'bankPublicId' => 'cmx5odshf04hs01rxbi4qsxaz',
         'telegramBotToken' => getenv('NRO_BANK_NOTI_BOT_TOKEN') ?: '',
-        'telegramChatId' => '5320315719',
+        'telegramChatIds' => ['5320315719', '6674275485'],
     ];
 }
 
@@ -29,9 +29,10 @@ function apipayNotifyTelegram(array $config, array $transaction): bool
         return false;
     }
     try {
+        $sent = [];
         rewind($handle);
         while (($line = fgets($handle)) !== false) {
-            if (trim($line) === $transactionId) return true;
+            $sent[trim($line)] = true;
         }
         $amount = (int)$transaction['amount'];
         $content = trim((string)($transaction['content'] ?? ''));
@@ -39,25 +40,34 @@ function apipayNotifyTelegram(array $config, array $transaction): bool
             . 'Số tiền: ' . number_format($amount, 0, ',', '.') . " đ\n"
             . 'Mã giao dịch: ' . $transactionId . "\n"
             . 'Nội dung: ' . $content;
-        $request = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
-        curl_setopt_array($request, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => http_build_query([
-                'chat_id' => $config['telegramChatId'],
-                'text' => $message,
-            ]),
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 8,
-        ]);
-        $response = curl_exec($request);
-        $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
-        curl_close($request);
-        $result = $response === false ? null : json_decode($response, true);
-        if ($status !== 200 || !($result['ok'] ?? false)) return false;
-        fseek($handle, 0, SEEK_END);
-        fwrite($handle, $transactionId . PHP_EOL);
-        fflush($handle);
-        return true;
+        $allSent = true;
+        foreach ($config['telegramChatIds'] as $chatId) {
+            $key = $transactionId . '|' . $chatId;
+            if (isset($sent[$key])) continue;
+            $request = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
+            curl_setopt_array($request, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => http_build_query([
+                    'chat_id' => $chatId,
+                    'text' => $message,
+                ]),
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 8,
+            ]);
+            $response = curl_exec($request);
+            $status = curl_getinfo($request, CURLINFO_HTTP_CODE);
+            curl_close($request);
+            $result = $response === false ? null : json_decode($response, true);
+            if ($status !== 200 || !($result['ok'] ?? false)) {
+                $allSent = false;
+                continue;
+            }
+            fseek($handle, 0, SEEK_END);
+            fwrite($handle, $key . PHP_EOL);
+            fflush($handle);
+            $sent[$key] = true;
+        }
+        return $allSent;
     } finally {
         flock($handle, LOCK_UN);
         fclose($handle);
