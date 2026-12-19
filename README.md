@@ -3,3 +3,12 @@
 Website PHP cho máy chủ Ngọc Rồng. Cần PHP với `pdo_mysql`, `mysqli`, MySQL/MariaDB và Apache với `mod_rewrite` để chạy đầy đủ.
 
 Các thiết lập chính nằm trong `Controllers/Connections.php`, `Controllers/Configs.php` và `connect.php`. Dự án hiện không kèm bản sao cơ sở dữ liệu `nro`.
+
+## Nạp ngân hàng qua ApiPay
+
+Luồng thanh toán dùng Payment Requests của ApiPay và webhook `payment_request.completed`. Mức cộng vào tài khoản là x1. Trước khi bật cần:
+
+1. Kết nối database game có bảng `account` với các cột `id`, `vnd`, `tongnap`, `tongnaptuan`, và bảng `atm_lichsu` theo source cũ. Chạy [database/apipay_orders.sql](database/apipay_orders.sql).
+2. Cấu hình `APIPAY_ACCESS_KEY`, `APIPAY_SECRET_KEY`, `APIPAY_WEBHOOK_SECRET` trong môi trường PHP trên máy chủ. Không lưu các khóa này trong Git hay thư mục web.
+3. Trong ApiPay, bật sự kiện `payment_request.completed` cho webhook `https://nro2.online/apipay-webhook.php`. Tài khoản ngân hàng đã chọn dùng public ID `cmx5odshf04hs01rxbi4qsxaz`.
+4. Kiểm tra bằng sandbox trước khi nhận tiền thật. Nếu database hoặc khóa chưa sẵn sàng, trang nạp tiền vẫn đóng và webhook trả lỗi thay vì xác nhận giả.

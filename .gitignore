@@ -9,6 +9,7 @@ my.ini
 **/.git/
 *.log
 *.sql
+!database/apipay_orders.sql
 *.sql.gz
 *.zip
 *.rar
