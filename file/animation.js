@@ -120,6 +120,17 @@ img.src = "/Assets/Images/12389.png";
 				document.getElementsByTagName('body')[0].appendChild(canvas);
 				cxt = canvas.getContext('2d');
 				var sakuraList = new SakuraList();
+				var flowers = [];
+				for (var flowerIndex = 0; flowerIndex < 6; flowerIndex++) {
+					flowers.push({
+						x: Math.random() * canvas.width,
+						y: Math.random() * canvas.height,
+						size: 4 + Math.random() * 3,
+						speed: 0.4 + Math.random() * 0.4,
+						phase: Math.random() * Math.PI * 2,
+						color: flowerIndex % 2 ? '#f7a9c4' : '#ffd94f'
+					});
+				}
 				for(var i = 0; i < 10; i++) { // Gấp đôi số bao lì xì hiển thị
 					var sakura, randomX, randomY, randomS, randomR, randomFnx, randomFny;
 					randomX = getRandom('x');
@@ -141,6 +152,30 @@ img.src = "/Assets/Images/12389.png";
 					cxt.clearRect(0, 0, canvas.width, canvas.height);
 					sakuraList.update();
 					sakuraList.draw(cxt);
+					flowers.forEach(function(flower) {
+						flower.y += flower.speed;
+						flower.phase += 0.01;
+						flower.x += Math.sin(flower.phase) * 0.25;
+						if (flower.y > canvas.height + 12) {
+							flower.y = -12;
+							flower.x = Math.random() * canvas.width;
+						}
+						cxt.save();
+						cxt.translate(flower.x, flower.y);
+						cxt.rotate(flower.phase);
+						cxt.fillStyle = flower.color;
+						for (var petal = 0; petal < 5; petal++) {
+							cxt.beginPath();
+							cxt.ellipse(0, -flower.size, flower.size * 0.65, flower.size, 0, 0, Math.PI * 2);
+							cxt.fill();
+							cxt.rotate(Math.PI * 2 / 5);
+						}
+						cxt.beginPath();
+						cxt.arc(0, 0, flower.size * 0.45, 0, Math.PI * 2);
+						cxt.fillStyle = '#e6a72e';
+						cxt.fill();
+						cxt.restore();
+					});
 					stop = requestAnimationFrame(arguments.callee);
 				})
 			}
