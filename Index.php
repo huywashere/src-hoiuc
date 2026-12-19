@@ -266,7 +266,7 @@ echo '
     <div class="alert" style="display: flex;">
     </div>';
 
-$query = "SELECT username, danap FROM account ORDER BY danap DESC LIMIT 5";
+$query = "SELECT username, tongnap FROM account ORDER BY tongnap DESC LIMIT 5";
 $stmt = $conn ? $conn->prepare($query) : null;
 if ($stmt) $stmt->execute();
 
@@ -311,8 +311,8 @@ if ($stmt && $stmt->rowCount() > 0) {
         }
 
         echo '</th>
-        <th class="border-solid border-2">' . substr($row['username'], 0, 3) . str_repeat('*', strlen($row['username']) - 3) . '</th>
-        <th class="border-solid border-2">' . number_format($row['danap'], 0, ',') . '</th>
+        <th class="border-solid border-2">' . substr($row['username'], 0, 3) . str_repeat('*', max(0, strlen($row['username']) - 3)) . '</th>
+        <th class="border-solid border-2">' . number_format($row['tongnap'], 0, ',') . '</th>
         <th class="border-solid border-2">' . $gift . '</th>
         </tr>';
 
@@ -321,7 +321,7 @@ if ($stmt && $stmt->rowCount() > 0) {
 
     echo '</tbody></table>';
 } else {
-    echo '<center><h6>Chưa có thống kê bảng xếp hạng tổng nạp tháng này!</h6></center>';
+    echo '<center><h6>Chưa có thống kê bảng xếp hạng tổng nạp!</h6></center>';
 }
 ?>
 

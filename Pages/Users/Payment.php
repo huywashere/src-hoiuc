@@ -1,7 +1,9 @@
 <?php
 include '../../Controllers/Header.php';
 require_once '../../Controllers/ApiPay.php';
-$_SESSION['payment_csrf'] = bin2hex(random_bytes(32));
+if (empty($_SESSION['payment_csrf'])) {
+    $_SESSION['payment_csrf'] = bin2hex(random_bytes(32));
+}
 $apipay = apipayConfig();
 $paymentReady = $apipay['accessKey'] !== '' && $apipay['secretKey'] !== '' && $apipay['webhookSecret'] !== '';
 $canCreatePayment = $_Login !== null && $paymentReady;
