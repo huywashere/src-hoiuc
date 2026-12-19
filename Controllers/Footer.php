@@ -357,7 +357,7 @@
 <footer class="pt-4 pt-md-5 border-top">
     <div class="text-center">
 
-        <p class="fw-bold">2025.NROHOIUC</p>
+        <p class="fw-bold">Bản quyền thuộc NRO 2</p>
         <p class="fw-bold">Chơi quá 180 phút mỗi ngày sẽ có hại cho sức khỏe.</p>
 
     </div>
