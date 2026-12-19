@@ -87,9 +87,9 @@
 
 
     function activateAccount() {
-        var status = '<?php echo $_Status; ?>';
-        var coins = '<?php echo $_Coins; ?>';
-        var username = '<?php echo $_Username; ?>';
+        var status = <?= json_encode($_Status ?? '', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+        var coins = <?= json_encode($_Coins ?? 0, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+        var username = <?= json_encode($_Username ?? '', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
 
         fetch('/Api/Active', {
             method: 'POST',

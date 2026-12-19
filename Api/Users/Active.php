@@ -1,55 +1,14 @@
 <?php
-include '../../Controllers/Connections.php';
-include '../../Controllers/Sessions.php';
-include '../../Controllers/Configs.php';
-
-// Hàm activateAccount nhận các giá trị từ phía client và xử lý chúng
-function activateAccount($status, $coins, $username, $conn)
-{
-    // Kiểm tra trạng thái tài khoản và đảm bảo rằng nó không phải là '1'
-    if ($status == '1') {
-        return array(
-            'success' => false,
-            'message' => 'Tài khoản của bạn đã được kích hoạt!'
-        );
-    }
-
-    // Kiểm tra trạng thái tài khoản có hợp lệ hay không
-    if ($status != '0' && $status != '-1') {
-        return array(
-            'success' => false,
-            'message' => 'Trạng thái tài khoản không hợp lệ!'
-        );
-    }
-
-    // Kiểm tra số tiền có đủ không
-    if ($coins < 10000) {
-        return array(
-            'success' => false,
-            'message' => 'Bạn không đủ 10.000 Coin. Vui lòng nạp thêm tiền vào tài khoản để ' . ($status == '0' ? 'kích hoạt nhé!' : 'mở lại tài khoản!')
-        );
-    }
-
-    // Cập nhật tài khoản trong cơ sở dữ liệu
-    $stmt = $conn->prepare('UPDATE account SET active = 1, vnd = :coin WHERE username = :username');
-    $stmt->bindValue(':coin', $coins - 10000);
-    $stmt->bindValue(':username', $username);
-    if ($stmt->execute() && $stmt->rowCount() > 0) {
-        return array(
-            'success' => true,
-            'message' => ($status == '-1') ? 'Mở khóa tài khoản thành công. Bây giờ bạn đã có thể đăng nhập vào game!' : 'Kích hoạt tài khoản thành công. Bây giờ bạn đã có thể đăng nhập vào game!'
-        );
-    } else {
-        return array(
-            'success' => false,
-            'message' => 'Có lỗi gì đó xảy ra. Vui lòng liên hệ Admin!'
-        );
-    }
+require_once '../../Controllers/Connections.php';
+require_once '../../Controllers/Sessions.php';
+header('Content-Type: application/json; charset=utf-8');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $_Login === null || $conn === null) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Bạn cần đăng nhập.']);
+    exit;
 }
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $postData = json_decode(file_get_contents('php://input'), true);
-    $response = activateAccount($postData['status'], $postData['coins'], $postData['username'], $conn);
-    header('Content-Type: application/json');
-    echo json_encode($response);
-}
+$stmt = $conn->prepare('UPDATE account SET active = 1, vnd = vnd - 10000 WHERE id = ? AND active IN (0, -1) AND vnd >= 10000');
+$stmt->execute([(int)$_Id]);
+echo json_encode($stmt->rowCount() === 1
+    ? ['success' => true, 'message' => 'Kích hoạt thành công.']
+    : ['success' => false, 'message' => 'Tài khoản đã kích hoạt hoặc số dư không đủ.']);

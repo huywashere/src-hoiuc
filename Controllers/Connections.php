@@ -1,9 +1,9 @@
 <?php
 $databaseConfig = [
-    'ip' => "localhost",
-    'dbname' => "nro",
-    'user' => "root",
-    'pass' => ""
+    'ip' => getenv('NRO_DB_HOST') ?: '127.0.0.1',
+    'dbname' => getenv('NRO_DB_NAME') ?: 'game',
+    'user' => getenv('NRO_DB_USER') ?: 'game_web',
+    'pass' => getenv('NRO_DB_PASSWORD') ?: ''
 ];
 
 // Set time zone

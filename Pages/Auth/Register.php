@@ -8,12 +8,12 @@ $RePassword = '';
 $IP = $_SERVER['REMOTE_ADDR']; // Lấy địa chỉ IP của người dùng
 $idRef = isset($_GET['idRef']) ? intval($_GET['idRef']) : 0; // Lấy idRef từ URL nếu có
 
-// Tạo phép toán cộng ngẫu nhiên với tổng không quá 1550
-// Random số 1 từ 1 đến 1550
-$num1 = rand(1, 1200);
-// Random số 2 sao cho tổng <= 1550
-$num2 = 1550 - $num1; // Đảm bảo tổng không vượt quá 1550
-$_SESSION['captcha_result'] = $num1 + $num2;
+if (!isset($_SESSION['register_num1'], $_SESSION['register_num2'])) {
+    $_SESSION['register_num1'] = random_int(1, 100);
+    $_SESSION['register_num2'] = random_int(1, 100);
+}
+$num1 = $_SESSION['register_num1'];
+$num2 = $_SESSION['register_num2'];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $Username = htmlspecialchars(trim($_POST["username"]));
@@ -22,11 +22,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $captchaAnswer = trim($_POST["captcha"]); // Lấy kết quả người dùng nhập cho câu hỏi phép tính
 
     // Kiểm tra nếu đáp án không đúng
-    if ((int)$captchaAnswer !== (int)$_SESSION['captcha_result']) {
-        $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Chửi ngu thì tự ái! Kết quả đúng là: ' . $_SESSION['captcha_result'] . '</div>';
+    if ((int)$captchaAnswer !== $num1 + $num2) {
+        $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Kết quả xác nhận chưa đúng.</div>';
     } elseif ($_AuthLog == 1) {
         $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Đang bảo trì đăng nhập, vui lòng thử lại sau!</div>';
-    } elseif (!isValidInput($Username) || !isValidInput($Password)) {
+    } elseif (!isValidInput($Username) || !isValidInput($Password) || strlen($Username) > 20 || strlen($Password) > 100) {
         $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Tên đăng nhập và mật khẩu không được chứa kí tự đặc biệt.</div>';
     } elseif ($Password !== $RePassword) {
         $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Mật khẩu nhập lại không khớp!</div>';
@@ -55,6 +55,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
     }
+    $_SESSION['register_num1'] = random_int(1, 100);
+    $_SESSION['register_num2'] = random_int(1, 100);
+    $num1 = $_SESSION['register_num1'];
+    $num2 = $_SESSION['register_num2'];
 }
 ?>
 

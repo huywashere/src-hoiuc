@@ -88,8 +88,8 @@ try {
         http_response_code(409);
         exit;
     }
-    $stmt = $conn->prepare('UPDATE account SET vnd = vnd + ?, tongnap = tongnap + ?, tongnaptuan = tongnaptuan + ? WHERE id = ?');
-    $stmt->execute([$amount, $amount, $amount, (int)$order['account_id']]);
+    $stmt = $conn->prepare('UPDATE account SET vnd = vnd + ?, tongnap = tongnap + ? WHERE id = ?');
+    $stmt->execute([$amount, $amount, (int)$order['account_id']]);
     if ($stmt->rowCount() !== 1) {
         throw new RuntimeException('Account missing');
     }

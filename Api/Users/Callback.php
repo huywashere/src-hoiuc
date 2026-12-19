@@ -1,6 +1,10 @@
 <?php
 require_once '../../Controllers/Connections.php';
 require_once '../../Controllers/Configs.php';
+if ($Partner_Key === '' || $Partner_Id === '' || $_ApiCard === '') {
+    http_response_code(503);
+    exit;
+}
 define('POINTS_PER_TOPUP', 1);
 
 $jsonBody = json_decode(file_get_contents('php://input'));
@@ -26,7 +30,7 @@ if (isset($jsonBody->callback_sign) && $jsonBody->callback_sign == md5($Partner_
         $Status_Update = $conn->prepare("UPDATE napthe SET status = :status WHERE code = :code AND serial = :serial");
         if ($Status_Update->execute([':status' => $jsonBody->status, ':code' => $code, ':serial' => $serial])) {
             if ($jsonBody->status == 1) {
-                $Account_Update = $conn->prepare("UPDATE account SET vnd = vnd + :price, tongnap = tongnap + :price, tongnaptuan = tongnaptuan + :price WHERE username = :user_nap");
+                $Account_Update = $conn->prepare("UPDATE account SET vnd = vnd + :price, tongnap = tongnap + :price WHERE username = :user_nap");
                 if (!$Account_Update->execute([':price' => $price, ':user_nap' => $user_nap])) {
                     $log .= "Lỗi cập nhật account: " . implode(" ", $Account_Update->errorInfo()) . "\n";
                 }

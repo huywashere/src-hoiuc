@@ -2,7 +2,7 @@
 include '../../Controllers/Header.php';
 
 // Chỉ cho phép tài khoản có admin = 1 truy cập
-if ($_Admin != 1) {
+if ($_Admin != 1 || getenv('NRO_WEB_ADMIN_ENABLED') !== '1') {
     echo '<script>window.location.href="../home"</script>';
     exit;
 }
@@ -13,9 +13,8 @@ $_alert = '';
 // Xử lý khi form được submit
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"];
-    $cash = isset($_POST["cash"]) ? intval($_POST["cash"]) : 0;
-    $danap = isset($_POST["danap"]) ? intval($_POST["danap"]) : 0;
-    $tich_nap = isset($_POST["tich_nap"]) ? intval($_POST["tich_nap"]) : 0;
+    $cash = isset($_POST["cash"]) ? max(0, intval($_POST["cash"])) : 0;
+    $danap = isset($_POST["danap"]) ? max(0, intval($_POST["danap"])) : 0;
 
     // Kiểm tra tài khoản tồn tại không
     $sql_check = "SELECT * FROM account WHERE username = :username";
@@ -30,16 +29,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($row["ban"] == 1) {
             $_alert = '<div class="alert alert-danger">Lỗi: Tài khoản đã bị vi phạm và không thể cộng tiền!</div>';
         } else {
-            // Cập nhật tiền (cash, danap, tich_nap)
-            $sql_update = "UPDATE account SET cash = cash + :cash, danap = danap + :danap, tich_nap = tich_nap + :tich_nap WHERE username = :username";
+            $sql_update = "UPDATE account SET vnd = vnd + :cash, tongnap = tongnap + :danap WHERE username = :username";
             $statement_update = $conn->prepare($sql_update);
             $statement_update->bindParam(':cash', $cash, PDO::PARAM_INT);
             $statement_update->bindParam(':danap', $danap, PDO::PARAM_INT);
-            $statement_update->bindParam(':tich_nap', $tich_nap, PDO::PARAM_INT);
             $statement_update->bindParam(':username', $username, PDO::PARAM_STR);
 
             if ($statement_update->execute()) {
-                $_alert = '<div class="alert alert-success">Cộng tiền thành công! (Cash: ' . $cash . ', Đã Nạp: ' . $danap . ', Tích Nạp: ' . $tich_nap . ')</div>';
+                $_alert = '<div class="alert alert-success">Cộng tiền thành công! (VND: ' . $cash . ', Tổng nạp: ' . $danap . ')</div>';
             } else {
                 $_alert = '<div class="alert alert-warning">Lỗi: Kết nối đến máy chủ</div>';
             }
@@ -62,18 +59,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             placeholder="Nhập tên tài khoản" required autocomplete="username">
                     </div>
                     <div class="mb-3">
-                        <label class="text-black">Coin:</label>
-                        <input type="number" class="form-control" name="cash" id="cash" placeholder="Nhập số cash cần cộng"
+                        <label class="text-black">VND:</label>
+                        <input type="number" min="0" class="form-control" name="cash" id="cash" placeholder="Nhập số VND cần cộng"
                             required autocomplete="off">
                     </div>
                     <div class="mb-3">
                         <label class="text-black">Tổng Nạp:</label>
-                        <input type="number" class="form-control" name="danap" id="danap" placeholder="Nhập số đã nạp cần cộng"
-                            required autocomplete="off">
-                    </div>
-                    <div class="mb-3">
-                        <label class="text-black">Tích Nạp:</label>
-                        <input type="number" class="form-control" name="tich_nap" id="tich_nap" placeholder="Nhập số tích nạp cần cộng"
+                        <input type="number" min="0" class="form-control" name="danap" id="danap" placeholder="Nhập tổng nạp cần cộng"
                             required autocomplete="off">
                     </div>
                     <button type="submit"

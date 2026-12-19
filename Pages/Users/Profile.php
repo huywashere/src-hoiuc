@@ -40,11 +40,6 @@ include '../../Controllers/Header.php';
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row">Tổng Nạp Tuần</th>
-                                <td><b class="text-danger1"><?= number_format($_TCoinstuan) ?> Coin</b>
-                                </td>
-                            </tr>
-                            <tr>
                                 <th scope="row">Trạng Thái</th>
                                 <td class="font-weight-bold">
                                     <?php if ($_Status == 0) { ?>

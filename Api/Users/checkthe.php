@@ -11,6 +11,10 @@
 include '../../Controllers/Connections.php';
 include '../../Controllers/Sessions.php';
 include '../../Controllers/Configs.php';
+if ($Partner_Key === '' || $Partner_Id === '' || $_ApiCard === '') {
+    http_response_code(503);
+    exit;
+}
 
 
 $results = $conn->prepare("SELECT * FROM napthe WHERE status = 0 OR status = 99");
@@ -52,7 +56,7 @@ foreach ($results as $row) {
         $Status_Update = $conn->prepare("UPDATE napthe SET status = :status, real_value = :real_value WHERE callback_sign = :callback_sign");
         if ($Status_Update->execute([':status' => $obj['status'], ':real_value' => $obj['amount'] , ':callback_sign' => $mySign])) {
             if ($obj['status'] != null && $obj['status'] == 1) {
-                $Account_Update = $conn->prepare("UPDATE account SET vnd = vnd + :price, tongnap = tongnap + :price, tongnaptuan = tongnaptuan + :price WHERE username = :user_nap");
+                $Account_Update = $conn->prepare("UPDATE account SET vnd = vnd + :price, tongnap = tongnap + :price WHERE username = :user_nap");
 if (!$Account_Update->execute([':price' => $price, ':user_nap' => $user_nap])) {
     $log .= "Lỗi cập nhật account: " . implode(" ", $Account_Update->errorInfo()) . "\n";
 }

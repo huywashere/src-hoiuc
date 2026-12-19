@@ -1,38 +1,23 @@
 <?php
-include_once '../../Controllers/Connections.php';
-include_once '../../Controllers/Sessions.php';
-include '../../Controllers/Configs.php';
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $postData = json_decode(file_get_contents('php://input'), true);
-    if (isset($postData["vnd_amount"]) && isset($postData['gold_amount']) && isset($postData["username"])) {
-        // Lấy giá trị của vnd_amount và username từ dữ liệu JSON
-        $vnd_amount = $postData["vnd_amount"];
-        $gold_amount = $postData["gold_amount"];
-        $username = $postData["username"];
-
-        try {
-            // Truy vấn cơ sở dữ liệu để lấy số dư hiện tại của người dùng
-            $Vnd_New = $conn->prepare("SELECT vnd FROM account WHERE username = :username");
-            $Vnd_New->execute(['username' => $username]);
-            $Vnd_Old = $Vnd_New->fetchColumn();
-            if ($Vnd_Old >= $vnd_amount) {
-                $Update_Gold = $conn->prepare("UPDATE account SET thoi_vang = thoi_vang + :thoi_vang WHERE username = :username");
-                $Update_Gold->execute(['thoi_vang' => $gold_amount, 'username' => $username]);
-
-                $Update_Vnd = $conn->prepare("UPDATE account SET vnd = vnd - :vnd_amount WHERE username = :username");
-                $Update_Vnd->execute(['vnd_amount' => $vnd_amount, 'username' => $username]);
-                echo json_encode(["success" => true, "message" => "Đổi thành công $gold_amount Thỏi."]);
-            } else {
-                echo json_encode(["success" => false, "message" => "Số dư không đủ để thực hiện giao dịch."]);
-            }
-        } catch (PDOException $e) {
-            error_log("PDOException: " . $e->getMessage(), 0);
-            echo json_encode(["success" => false, "message" => "Có lỗi xảy ra. Vui lòng thử lại sau."]);
-        }
-    } else {
-        echo json_encode(["success" => false, "message" => "Dữ liệu không đủ hoặc không hợp lệ."]);
-    }
-} else {
-    echo json_encode(["success" => false, "message" => "Yêu cầu không hợp lệ."]);
+require_once '../../Controllers/Connections.php';
+require_once '../../Controllers/Sessions.php';
+header('Content-Type: application/json; charset=utf-8');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $_Login === null || $conn === null) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Bạn cần đăng nhập.']);
+    exit;
 }
+$data = json_decode(file_get_contents('php://input'), true);
+$amount = filter_var($data['vnd_amount'] ?? null, FILTER_VALIDATE_INT);
+$prices = [10000 => 50, 20000 => 100, 30000 => 150, 50000 => 250,
+    100000 => 500, 200000 => 1000, 500000 => 2500, 1000000 => 5000, 2000000 => 10000];
+if ($amount === false || !isset($prices[$amount])) {
+    http_response_code(422);
+    echo json_encode(['success' => false, 'message' => 'Mức đổi không hợp lệ.']);
+    exit;
+}
+$stmt = $conn->prepare('UPDATE account SET vnd = vnd - ?, thoi_vang = thoi_vang + ? WHERE id = ? AND vnd >= ?');
+$stmt->execute([$amount, $prices[$amount], (int)$_Id, $amount]);
+echo json_encode($stmt->rowCount() === 1
+    ? ['success' => true, 'message' => 'Đổi thành công ' . $prices[$amount] . ' thỏi vàng.']
+    : ['success' => false, 'message' => 'Số dư không đủ.']);

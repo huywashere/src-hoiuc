@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS atm_lichsu (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_nap BIGINT UNSIGNED NOT NULL,
+    magiaodich VARCHAR(100) NOT NULL,
+    thoigian VARCHAR(30) NOT NULL,
+    sotien BIGINT UNSIGNED NOT NULL,
+    status TINYINT NOT NULL DEFAULT 0,
+    benAccountName VARCHAR(255) NOT NULL DEFAULT '',
+    accountNo VARCHAR(50) NOT NULL DEFAULT '',
+    bankName VARCHAR(100) NOT NULL DEFAULT '',
+    UNIQUE KEY uq_atm_magiaodich (magiaodich),
+    KEY idx_atm_user (user_nap, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS referrals (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    IP VARCHAR(45) NOT NULL,
+    idRef INT NOT NULL,
+    UNIQUE KEY uq_referral_ip (IP)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

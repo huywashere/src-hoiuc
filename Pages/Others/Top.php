@@ -26,10 +26,10 @@ include '../../Controllers/Header.php';
             <!-- Bảng BXH Nạp Tiền -->
             <?php
             // Truy vấn SQL
-            $query = "SELECT player.name AS character_name, account.danap
+            $query = "SELECT player.name AS character_name, account.tongnap
                       FROM account
                       LEFT JOIN player ON account.id = player.account_id
-                      ORDER BY account.danap DESC
+                      ORDER BY account.tongnap DESC
                       LIMIT 10";
 
             // Chuẩn bị và thực thi truy vấn
@@ -61,7 +61,7 @@ include '../../Controllers/Header.php';
                     // Kiểm tra xem trường name có giá trị không
                     $character_name = !empty($row['character_name']) ? $row['character_name'] : 'Chưa tạo nhân vật';
                     // Format lại số tổng nạp với dấu phân cách hàng nghìn và ký hiệu đồng
-                    $formatted_tongnap = number_format($row['danap'], 0, ',', '.') . 'đ';
+                    $formatted_tongnap = number_format($row['tongnap'], 0, ',', '.') . 'đ';
                     // Lấy danh sách quà cho từng hạng
                     $gifts = getGiftsForTopNaps($stt);
                     // In ra từng hàng dữ liệu

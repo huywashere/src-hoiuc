@@ -31,9 +31,9 @@ function fetchUserData($conn, $Username)
         "_user" => $user_data['username'],
         "_Pass" => $user_data['password'],
         // "_gmail" => $user_data['gmail'],
-        "_coin" => $user_data['cash'],
-        "_tcoin" => $user_data['danap'],
-        "_tcointuan" => $user_data['tongcoin'],
+        "_coin" => $user_data['vnd'],
+        "_tcoin" => $user_data['tongnap'],
+        "_tcointuan" => $user_data['tongnap'],
         "_status" => $user_data['active'],
     ];
 }
@@ -135,7 +135,7 @@ function checkExistingEmail($conn, $Email)
 
 function insertAccount($conn, $Username, $Password, $IPAddress)
 {
-    $stmt = $conn->prepare("INSERT INTO account (username, password, ip_address) VALUES (:account, :password, :ip_address)");
+    $stmt = $conn->prepare("INSERT INTO account (username, password, email, ip_address, token, xsrf_token, newpass) VALUES (:account, :password, '', :ip_address, '', '', '')");
     $stmt->bindValue(':account', $Username, PDO::PARAM_STR);
     $stmt->bindValue(':password', $Password, PDO::PARAM_STR);
     $stmt->bindValue(':ip_address', $IPAddress, PDO::PARAM_STR);
@@ -180,7 +180,7 @@ function getReferrerIP($conn, $idRef)
 
 function updateReferralPoints($conn, $idRef)
 {
-    $query = "UPDATE account SET referral_points = referral_points + 1 WHERE id = ?";
+    $query = "UPDATE account SET tichdiem = tichdiem + 1 WHERE id = ?";
     $stmt = $conn->prepare($query);
     $stmt->bindValue(1, $idRef, PDO::PARAM_INT);
     $stmt->execute();

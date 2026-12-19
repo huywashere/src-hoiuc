@@ -12,7 +12,7 @@ $_ForgotPass = 'Password'; // Mật Khẩu Gmail Chạy Quên Mật Khẩu
 
 #Tăng Giá Trị Đổi
 $_GiaTri = '1.5'; // Nạp x1 -> x2 -> x3 (Thẻ Cào)
-$_GiaTriAtm = '1.5'; // Chuyển Khoản x1 -> x2 -> x3
+$_GiaTriAtm = '1'; // Chuyển khoản x1
 $_ThoiVang = '1';
 
 $_TrangThai = '0'; // Hoạt Động = 1, Bảo Trì = 0 (Trạng Thái Nạp Tiền)

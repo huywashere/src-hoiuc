@@ -2,6 +2,11 @@
 include '../../Controllers/Connections.php';
 include '../../Controllers/Sessions.php';
 include '../../Controllers/Configs.php';
+if ($Partner_Key === '' || $Partner_Id === '' || $_ApiCard === '' || $_Login === null) {
+    http_response_code(503);
+    echo json_encode(['success' => false, 'message' => 'Nạp thẻ chưa được cấu hình.']);
+    exit;
+}
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $postData = json_decode(file_get_contents('php://input'), true);
     $response = array();

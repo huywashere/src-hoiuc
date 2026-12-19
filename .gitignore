@@ -10,6 +10,7 @@ my.ini
 *.log
 *.sql
 !database/apipay_orders.sql
+!database/nro2_web_compat.sql
 *.sql.gz
 *.zip
 *.rar
