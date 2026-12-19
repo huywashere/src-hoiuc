@@ -1,0 +1,17 @@
+.idea/
+.well-known/
+dashboard/
+webalizer/
+xampp/
+applications.html
+bitnami.css
+my.ini
+**/.git/
+*.log
+*.sql
+*.sql.gz
+*.zip
+*.rar
+*.7z
+.env
+.env.*
