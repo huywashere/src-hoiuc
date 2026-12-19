@@ -5,7 +5,7 @@ function isValidUsername($Username)
     return ctype_alnum($Username);
 }
 
-function loginUser($Username, $Password, $conn)
+function loginUser($Username, $Password, $conn, $next)
 {
     global $_ThongBao, $_AuthLog;
 
@@ -24,7 +24,7 @@ function loginUser($Username, $Password, $conn)
             // Mã hoá đầu ra để tránh XSS khi hiển thị Username
             $_SESSION['account'] = htmlspecialchars($Username, ENT_QUOTES, 'UTF-8');
             $_SESSION['id'] = $select['id'];
-            echo '<script>window.location.href = "/";</script>';
+            echo '<script>window.location.href = ' . json_encode($next === 'payment' ? '/Users/Payment' : '/') . ';</script>';
             exit();
         } else {
             $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Tên đăng nhập hoặc mật khẩu không hợp lệ, vui lòng kiểm tra lại!</div>';
@@ -41,7 +41,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     if (!isValidUsername($Username)) {
         $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Tên đăng nhập chỉ được chứa kí tự và số!</div>';
     } else {
-        loginUser($Username, $Password, $conn);
+        loginUser($Username, $Password, $conn, $_POST['next'] ?? '');
     }
 } elseif (isset($_POST['submit'])) {
     $_ThongBao = '<div class="text-danger pb-2 font-weight-bold">Vui lòng nhập tên đăng nhập và mật khẩu!</div>';
@@ -49,6 +49,7 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
 ?>
 <div class="container pb-5">
     <form class="form-signin" method="post">
+        <input type="hidden" name="next" value="<?= (($_GET['next'] ?? $_POST['next'] ?? '') === 'payment') ? 'payment' : '' ?>">
         <div class="card">
             <div class="card-body">
                 <?php

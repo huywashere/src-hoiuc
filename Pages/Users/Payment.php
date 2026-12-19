@@ -4,14 +4,17 @@ require_once '../../Controllers/ApiPay.php';
 $_SESSION['payment_csrf'] = bin2hex(random_bytes(32));
 $apipay = apipayConfig();
 $paymentReady = $apipay['accessKey'] !== '' && $apipay['secretKey'] !== '' && $apipay['webhookSecret'] !== '';
+$canCreatePayment = $_Login !== null && $paymentReady;
 ?>
 <div class="card">
     <div class="card-body">
         <h4>Nạp tiền qua ngân hàng</h4>
-        <?php if (!$paymentReady): ?>
-            <div class="alert alert-warning">Nạp tiền đang được cấu hình. Vui lòng quay lại sau.</div>
-        <?php else: ?>
-            <p>Mỗi lần nạp sẽ có một mã QR và nội dung chuyển khoản riêng. Số tiền được cộng vào tài khoản theo tỉ lệ x1 sau khi ngân hàng xác nhận.</p>
+        <p>Chọn số tiền để tạo mã QR chuyển khoản. Tiền được cộng vào tài khoản theo tỉ lệ x1 sau khi ngân hàng xác nhận.</p>
+        <?php if ($_Login === null): ?>
+            <div class="alert alert-info">Bạn cần <a href="/Auth/Login?next=payment">đăng nhập</a> để nạp tiền.</div>
+        <?php elseif (!$paymentReady): ?>
+            <div class="alert alert-warning">Nạp tiền đang được cấu hình. Chưa thể tạo mã QR lúc này.</div>
+        <?php endif; ?>
             <form id="apipay-form">
                 <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['payment_csrf'], ENT_QUOTES, 'UTF-8') ?>">
                 <label for="apipay-amount" class="form-label">Chọn số tiền</label>
@@ -24,9 +27,10 @@ $paymentReady = $apipay['accessKey'] !== '' && $apipay['secretKey'] !== '' && $a
                     <option value="1000000">1.000.000 đ</option>
                     <option value="2000000">2.000.000 đ</option>
                 </select>
-                <button type="submit" class="btn btn-primary">Tạo mã QR thanh toán</button>
+                <button type="submit" class="btn btn-primary" <?= $canCreatePayment ? '' : 'disabled' ?>>Tạo mã QR thanh toán</button>
             </form>
             <p id="apipay-message" class="mt-3" role="status"></p>
+        <?php if ($canCreatePayment): ?>
             <script>
             document.getElementById('apipay-form').addEventListener('submit', async function (event) {
                 event.preventDefault();

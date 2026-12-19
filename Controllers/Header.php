@@ -3,7 +3,8 @@ include 'Connections.php';
 include 'Sessions.php';
 include 'Configs.php';
 
-if (($_Login === null && strpos($_SERVER['REQUEST_URI'], '/Users/') !== false) || ($_Login == true && strpos($_SERVER['REQUEST_URI'], '/Auth/') !== false)) {
+$isPaymentPage = preg_match('~^/Users/Payment(?:/|\?|$)~i', $_SERVER['REQUEST_URI'] ?? '') === 1;
+if (($_Login === null && strpos($_SERVER['REQUEST_URI'], '/Users/') !== false && !$isPaymentPage) || ($_Login == true && strpos($_SERVER['REQUEST_URI'], '/Auth/') !== false)) {
     echo '<script>window.location.href = "/";</script>';
 }
 

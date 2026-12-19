@@ -27,7 +27,7 @@ if (!in_array($amount, [20000, 50000, 100000, 200000, 500000, 1000000, 2000000],
     exit;
 }
 $config = apipayConfig();
-if ($config['accessKey'] === '' || $config['secretKey'] === '') {
+if ($config['accessKey'] === '' || $config['secretKey'] === '' || $config['webhookSecret'] === '') {
     http_response_code(503);
     echo json_encode(['error' => 'ApiPay chưa được cấu hình.']);
     exit;
