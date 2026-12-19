@@ -3,7 +3,7 @@ $ip_sv = "127.0.0.1";
 $dbname_sv = "nro";
 $user_sv = "root";
 $pass_sv = "";
-$_domain = "http://127.0.0.1/";
+$_domain = "https://nro2.online/";
 //GMT +7
 date_default_timezone_set('Asia/Ho_Chi_Minh');
 

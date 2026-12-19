@@ -2,7 +2,7 @@
 #Nguyen Duc Kien - NgocRong9
 
 $_Logo = 'bannergame.png'; // Thay tên + đuôi của Logo vào đây
-$_Domain = 'https://nrohoiuc.com/';
+$_Domain = 'https://nro2.online/';
 $_Title = 'NRO - Trang Chủ Game Tuổi Thơ 2D';
 // $_ServerName = 'NgọcRồng';
 $_Description = 'Web đăng kí tải game';
