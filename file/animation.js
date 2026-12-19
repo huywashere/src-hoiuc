@@ -120,7 +120,7 @@ img.src = "/Assets/Images/12389.png";
 				document.getElementsByTagName('body')[0].appendChild(canvas);
 				cxt = canvas.getContext('2d');
 				var sakuraList = new SakuraList();
-				for(var i = 0; i < 5; i++) { // Giảm xuống 5 Sakura
+				for(var i = 0; i < 10; i++) { // Gấp đôi số bao lì xì hiển thị
 					var sakura, randomX, randomY, randomS, randomR, randomFnx, randomFny;
 					randomX = getRandom('x');
 					randomY = getRandom('y');

@@ -51,7 +51,7 @@ if (isset($_FixWeb) && $_FixWeb == 1) {
         <div class="container">
             <div class="main">
                 <div class="text-center h-auto">
-                <script src="/file/animation.js"></script>
+                <script src="/file/animation.js?v=2"></script>
                 <img src="/Assets/Images/logo2.gif" class="header-logo" alt="Banner" id="banner"width="480" height="160">
                 </div>
                 <div id="customToast" class="custom-toast"></div>
