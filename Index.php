@@ -190,9 +190,9 @@ src="https://www.facebook.com/tr?id=1264911244929595&ev=PageView&noscript=1"
             ) DESC 
         LIMIT 10;
         ";
-        $stmt = $conn->prepare($query);
-        $stmt->execute();
-        if ($stmt->rowCount() > 0) {
+        $stmt = $conn ? $conn->prepare($query) : null;
+        if ($stmt) $stmt->execute();
+        if ($stmt && $stmt->rowCount() > 0) {
             echo '
             <table class="table table-bordered table-hover" style="margin-top: 5px">
                 <thead class="text-center">
@@ -267,10 +267,10 @@ echo '
     </div>';
 
 $query = "SELECT username, danap FROM account ORDER BY danap DESC LIMIT 5";
-$stmt = $conn->prepare($query);
-$stmt->execute();
+$stmt = $conn ? $conn->prepare($query) : null;
+if ($stmt) $stmt->execute();
 
-if ($stmt->rowCount() > 0) {
+if ($stmt && $stmt->rowCount() > 0) {
     echo '
     <table class="table table-bordered table-hover" style="margin-top: 5px">
         <thead class="text-center">

@@ -49,9 +49,13 @@ function sanitizeUserData($data)
     }
 }
 
-if ($_Users !== null) {
+if ($_Users !== null && $conn !== null) {
     $_Login = "on";
     $user_data = fetchUserData($conn, $_Users);
+    if ($user_data === null) {
+        $_Login = null;
+        unset($_SESSION['account']);
+    } else {
     $user_sanitized = sanitizeUserData($user_data);
     $_Admin = $user_sanitized['_admin'];
     $_Id = $user_sanitized['_id'];
@@ -62,6 +66,7 @@ if ($_Users !== null) {
     $_TCoins = $user_sanitized["_tcoin"];
     $_TCoinstuan = $user_sanitized["_tcointuan"];
     $_Status = $user_sanitized["_status"];
+    }
 }
 
 function formatMoney($number)
