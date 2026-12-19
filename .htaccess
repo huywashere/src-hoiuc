@@ -1,5 +1,6 @@
 RewriteEngine On
 RewriteBase /
+RewriteRule ^play(?:/|$) - [L]
 # Chuyển đổi các yêu cầu không phải là tệp hoặc thư mục thành .php theo đường dẫn gốc
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

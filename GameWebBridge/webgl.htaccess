@@ -1,0 +1,11 @@
+RewriteEngine Off
+AddEncoding gzip .gz
+<FilesMatch "\.wasm\.gz$">
+    ForceType application/wasm
+</FilesMatch>
+<FilesMatch "\.js\.gz$">
+    ForceType application/javascript
+</FilesMatch>
+<FilesMatch "\.data\.gz$">
+    ForceType application/octet-stream
+</FilesMatch>
