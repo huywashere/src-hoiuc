@@ -64,6 +64,12 @@ src="https://www.facebook.com/tr?id=1264911244929595&ev=PageView&noscript=1"
         
     <div class="card-title h5">Trang chủ</div>
 
+    <div class="my-3 text-center">
+        <a class="btn btn-danger fw-bold px-4 py-2" href="/play/" aria-label="Chơi Ngọc Rồng 2 trực tiếp trên web">
+            Chơi trên web
+        </a>
+    </div>
+
 <!-- Giftcode -->
 <div class="post-item d-flex align-items-center my-2 justify-content-between">
     <div class="post-image">
