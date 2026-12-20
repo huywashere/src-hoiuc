@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>NRO2-Launcher</AssemblyName>
+    <ApplicationTitle>NRO 2 Launcher</ApplicationTitle>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="manifest-public-key.pem" LogicalName="NRO2.ManifestPublicKey" />
+  </ItemGroup>
+</Project>

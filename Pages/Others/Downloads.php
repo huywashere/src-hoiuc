@@ -24,8 +24,8 @@ include '../../Controllers/Header.php';
         <div class="card download-bg suggestion text-center">
             <div class="card-body">
                 <h5 class="card-title">Windows</h5>
-                <p class="card-text">Bản Windows thử nghiệm của NRO 2.</p>
-                <a href="/download/NRO2-Windows.zip" class="btn btn-danger mt-1">Tải Ngay</a>
+                <p class="card-text">Tải launcher một lần; các bản game PC mới sẽ được cập nhật khi mở launcher.</p>
+                <a href="/download/NRO2-Launcher.zip" class="btn btn-danger mt-1">Tải Launcher PC</a>
             </div>
         </div>
     </div>

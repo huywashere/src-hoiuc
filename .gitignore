@@ -13,6 +13,8 @@ my.ini
 !database/nro2_web_compat.sql
 *.sql.gz
 *.zip
+Launcher/bin/
+Launcher/obj/
 *.rar
 *.7z
 .env
